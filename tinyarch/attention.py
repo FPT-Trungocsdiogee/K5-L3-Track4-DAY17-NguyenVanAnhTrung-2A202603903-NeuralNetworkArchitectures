@@ -9,7 +9,10 @@ def attention(q, k, v):
     q, k, v: (batch, heads, tokens, d_head). Returns (batch, heads, tokens, d_head).
     """
     # TODO-A (attention): write your code here (see README).
-    raise NotImplementedError("TODO-A (attention)")
+    d_head = q.size(-1)
+    attn = torch.einsum("bhid,bhjd->bhij", q, k) / math.sqrt(d_head)
+    attn = torch.softmax(attn, dim=-1)
+    return torch.einsum("bhij,bhjd->bhid", attn, v)
 
 
 class SelfAttention(nn.Module):
